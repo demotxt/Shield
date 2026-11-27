@@ -1,0 +1,477 @@
+// Filename: ex3.txt
+// Exercise 3 - Programs and questions
+
+
+// Ex3-1a
+// Question: Question-1a. To write a C program to find if a given number is even or odd using if - else statement. Aim
+
+#include <stdio.h>
+int main()
+{
+    int number;
+    printf("Enter the number: ");
+    scanf("%d", & number);
+// true if number is perfectly divisible by 2
+    if (number % 2 == 0) {
+        printf("The given number is EVEN");
+    }
+    else {
+        printf("The given number is ODD");
+
+    }
+    return 0;
+}
+
+Output
+Enter a number:10
+Number is Even
+Enter a number:3
+Number is odd
+
+RESULT
+Thus, a C Program using decision-making constructs was executed and the output
+was obtained.
+
+Question-1b. To write a C program to find if a given number is positive, negative
+or zero using nested if - else statement.
+Aim:
+To write a C program to find if a number is negative, positive or zero using if ...
+else if ...
+else statement.
+Algorithm:
+1. Start the program
+2. Get the number
+3. Check the number if it is negative, positive or equal to using if statement.
+4. If the number is < 0print number is negative, else if the number is >0 print it is
+positive else
+the number =0.
+5. Display the result
+6. Stop the program.
+Pseudocode:
+BEGIN
+READ number
+IF number >0 THEN
+   PRINT "Entered number is positive"
+ELSE IF number <0 THEN
+   PRINT "Entered number is negative"
+ELSE
+   PRINT "Entered number is zero"
+ENDIF
+END
+
+Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex3-1b
+// Question: Question-1b. To write a C program to find if a given number is positive, negative or zero using nested if - else statement. Aim
+
+#include<stdio.h>
+void main ()
+{
+int number;
+printf("Enter a number:");
+scanf("%d",& number);
+if (number <0)
+printf("Number is negative");
+else if (number >0)
+printf("Number is positive");
+else
+printf("Number is equal to zero");
+}
+
+Output
+Enter a number:109
+Number is positive
+Enter a number: -56
+Number is negative
+Enter a number:0
+Number is equal to zero
+
+RESULT
+Thus, a C Program using decision-making constructs was executed and the output
+was obtained.
+
+Question-1c. To write a C program to print weekday based on given number using
+Ladder If -else statement.
+Aim:
+To write a C program to print weekday based on given number using Ladder If -
+else statement.
+Algorithm:
+   1. Start the program
+   2. Declare the variable day number
+   3. Take user input for the day number.
+   4. If day is equal to 1 then print 'Sunday.
+   5. If day is equal to 2 then print ' Monday'.
+   6. If day is equal to 3 then print ' Tuesday'.
+   7. If day is equal to 4 then print ‘Wednesday'.
+   8. If day is equal to 5 then print ' Thursday'.
+   9. If day is equal to 6 then print ' Friday'.
+   10. If day is equal to 7 then print ‘Saturday'.
+   11. if day is equal to any other value print "Invalid day number."
+   12. Stop the program.
+
+Pseudocode:
+   13. BEGIN
+   14. READ day
+   15. IF day==1 THEN PRINT Sunday
+   16. ELSE IF day==2 THEN PRINT Monday
+   17. ELSE IF day==3 THEN PRINT Tuesday
+   18. ELSE IF day==4 THEN PRINT Wednesday
+   19. ELSE IF day==5 THEN PRINT Thursday
+   20. ELSE IF day==6 THEN PRINT Friday
+   21. ELSE IF day==7 THEN PRINT Saturday
+   22. Else
+   23. PRINT Invalid day
+   24. ENDIF
+   25. END
+
+Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex3-1c
+// Question: Question-1c. To write a C program to print weekday based on given number using Ladder If -else statement. Aim
+
+#include<stdio.h>
+int main()
+{
+       int day;
+       printf("Enter day number: ");
+       scanf("%d", &day);
+       if(day==1)
+       {
+             printf("SUNDAY.");
+       }
+       else if(day==2)
+       {
+             printf("MONDAY.");
+       }
+       else if(day==3)
+       {
+
+           printf("TUESDAY.");
+    }
+    else if(day==4)
+    {
+           printf("WEDNESDAY.");
+    }
+    else if(day==5)
+    {
+           printf("THURSDAY.");
+    }
+    else if(day==6)
+    {
+           printf("FRIDAY.");
+    }
+    else if(day==7)
+    {
+           printf("SATURDAY.");
+    }
+    else
+    {
+           printf("INVALID DAY.");
+    }
+    return(0);
+}
+
+//----------------------------------------------------------------------------
+
+// Ex3-2
+// Question: Question-2. Develop a simple scientific calculator using Switch case statement. Aim: To write a C program to perform calculator operation using the switch case.
+
+#include<stdio.h>
+int main ()
+{
+
+  int a,b;
+  int op;
+
+  printf(" 1.Addition\n 2.Subtraction\n 3.Multiplication\n 4.Division\n
+5.Remainder\n");
+  printf("Enter the values of a & b: ");
+  scanf("%d %d",&a,&b);
+  printf("Enter your Choice : ");
+  scanf("%d",&op);
+  switch(op)
+  {
+      case 1 :
+      printf("Sum of %d and %d is : %d",a,b,a+b);
+      break;
+      case 2 :
+      printf("Difference of %d and %d is : %d",a,b,a-b);
+      break;
+      case 3 :
+      printf("Multiplication of %d and %d is : %d",a,b,a*b);
+      break;
+      case 4:
+      printf("Division of Two Numbers is %d : ",a/b);
+      break;
+      case 5:
+      printf("Remainder of %d and %d is : %d",a,b,a%b);
+      break;
+
+        default:
+        printf(" Enter Your Correct Choice.");
+        break;
+    }
+}
+
+Output
+Enter the values of a & b:
+5
+5
+
+Enter your choice
+1
+Sum of a and b is : 10
+
+//----------------------------------------------------------------------------
+
+// Ex3-3
+// Question: Question 3) A Cartesian co-ordinate system has four quadrants. Write a C program to find the quadrant of the co-ordinate points given by the user using both if-else and nested
+
+#include <stdio.h>
+
+void main()
+
+{
+
+    int x,y;
+
+    printf("Input the coordinate(x,y): \n");
+
+    scanf("%d",&x);
+
+    scanf("%d",&y);
+
+    if (x>0 && y>0)
+
+     printf("The coordinate point (%d,%d) lies in First Quadrant ",x,y);
+
+    else if (x<0 && y>0)
+
+               printf("The coordinate point (%d,%d) lies in second Quadrant ",x,y);
+
+         else if (x<0 && y<0)
+
+                   printf("The coordinate point (%d,%d) lies in Third Quadrant ",x,y);
+
+               else if (x>0 && y<0)
+
+                  printf("The coordinate point (%d,%d) lies in Forth Quadrant ",x,y);
+
+}
+
+//----------------------------------------------------------------------------
+
+// Ex3-3a
+// Question: Question 3a) Describe a problem statement in your domain of interest whose solution involves repetition of same steps and provide code as solution involving
+
+#include <stdio.h>
+
+void main()
+
+ {
+
+         int n, reverse = 0, remainder;
+
+         printf("Enter an integer: ");
+
+         scanf("%d", &n);
+
+         while (n != 0)
+
+          {
+
+                remainder = n % 10;
+
+                printf("%d",remainder);
+
+                n = n/10;
+
+           }
+
+     }
+
+//----------------------------------------------------------------------------
+
+// Ex3-3b
+// Question: Question 3b) Describe a problem statement in your domain of interest whose solution involves repetition of same steps and provide code as solution involving
+
+#include<stdio.h>
+
+void main()
+
+    {
+
+        int n,i=1;
+
+        printf("Enter the table number\n");
+
+        scanf("%d",&n);
+
+        do
+
+          {
+
+              printf("%d * %d = %d\n",i,n,i*n);
+
+              i++;
+
+          }
+
+        while(i<=10);
+
+}
+
+//----------------------------------------------------------------------------
+
+// Ex3-3c
+// Question: Question 3c) Describe a problem statement in your domain of interest whose solution involves repetition of same steps and provide code as solution involving
+
+#include <stdio.h>
+
+void main()
+
+{
+
+    int i, j, rows;
+
+    printf("Enter the number of rows: ");
+
+    scanf("%d", &rows);
+
+    for (i = 1; i <= rows; ++i)
+
+        {
+
+            for (j = 1; j <= i; ++j)
+
+              {
+
+                   printf("* ");
+
+              }
+
+            printf("\n");
+
+    }
+
+    }
+
+//----------------------------------------------------------------------------
+
+// Ex3-4
+// Question: Question-4- – Given a rose flower to you, dismantle the petals of the flower from inside, if you notice – it follows the sequence of Fibonacci. Now, try to arrange the word "PIZZA" in several ways without repeating and calculate number of ways it can be done using
+
+#include <stdio.h>
+// Function to calculate factorial
+unsigned long long factorial(int n) {
+    if (n == 0 || n == 1)
+        return 1;
+    else
+        return n * factorial(n - 1);
+}
+
+// Function to calculate Fibonacci sequence
+unsigned long long fibonacci(int n) {
+    if (n == 0)
+        return 0;
+    else if (n == 1)
+        return 1;
+    else {
+        unsigned long long a = 0, b = 1, temp;
+        for (int i = 2; i <= n; i++) {
+            temp = a + b;
+            a = b;
+            b = temp;
+        }
+        return b;
+    }
+}
+
+// Function to calculate permutations of a string
+unsigned long long permutations(char str[], int n) {
+    unsigned long long result = factorial(n);
+    int count[26] = {0};
+
+    // Count the frequency of each character
+    for (int i = 0; i < n; i++) {
+        count[str[i] - 'A']++;
+    }
+
+    // Divide by factorial of frequencies
+    for (int i = 0; i < 26; i++) {
+        if (count[i] > 1) {
+            result /= factorial(count[i]);
+        }
+    }
+
+    return result;
+}
+
+int main() {
+    int n;
+    printf("Enter an integer (n): ");
+    scanf("%d", &n);
+
+    // Calculate Fibonacci and factorial
+
+    unsigned long long fib = fibonacci(n);
+    unsigned long long fact = factorial(n);
+
+    printf("Fibonacci for Rose Flower(%d) = %llu\n", n, fib);
+    printf("Factorial(%d) = %llu\n", n, fact);
+
+    // Calculate permutations of "PIZZA"
+    char word[] = "PIZZA";
+    int word_length = sizeof(word) - 1; // Exclude the null terminator
+    unsigned long long perms = permutations(word, word_length);
+
+    printf("Number of permutations of 'PIZZA' = %llu\n", perms);
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------
+
+// Ex3-5
+// Question: Ex3-5
+
+#include <stdio.h>
+int main() {
+  int num, isPrime, largest1 = 0, largest2 = 0;
+
+  for (num = 1; num <= 100; num++) {
+     isPrime = 1;
+
+     if (num < 2) {
+         isPrime = 0;
+     } else {
+         for (int i = 2; i < num; i++) {
+             if (num % i == 0) {
+                 isPrime = 0;
+                 break;
+             }
+         }
+     }
+
+     if (isPrime) {
+         if (num > largest1) {
+             largest2 = largest1;
+             largest1 = num;
+         } else if (num > largest2) {
+             largest2 = num;
+         }
+     }
+
+    }
+
+    printf("The first largest prime number: %d\n", largest1);
+    printf("The second largest prime number: %d\n", largest2);
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------

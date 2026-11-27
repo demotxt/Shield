@@ -1,0 +1,225 @@
+// Filename: ex2.txt
+// Exercise 2 - Programs and questions
+
+
+// Ex2(i)
+// Question: Exercise 2: (i) Write a C program to calculate the sum of N natural numbers and analyze the space and time complexity of the program. Aim
+
+#include <stdio.h>
+       void main( )
+       {
+            Int N,sum=0;
+            scanf("%d", &N); // Take input
+            for(int i = 1; i <= N; i ++)
+            {//Run For loop from 1 to N
+                sum+=i;//Updatesumineachstepofloop
+            }
+           printf("Sum of first %d natural numbers is: %d", N, sum);
+       }
+
+       Time and Space complexity
+       If the for loop runs N times, the number of operations performed inside
+       the loop is N. Thus the time complexity used for loop here is O(N). Since
+       no extra space is used, the space complexity is O(1).
+
+Exercise 2: (ii) Input the number of days taken to cultivate both rice and wheat in
+turns in an agricultural land from the user. Write a C program to display the days
+as years, months and days using simple operators.
+
+       Aim:
+       To write a C program to display the days as years, months and days using
+       simple operators
+       Algorithm:
+       Step 1:Start the program
+       Step 2:Read the ndays, number of days as input.
+
+Step 3:Divide ndays by 365 and store it in years variable.
+Step 4 :Divide the input by 365 and obtain its remainder. Further
+divide the remainder by 7(no of days in a week)andobtain its
+quotient. Store the result in weeks variable
+Step 5: Divide the input by 365 and obtain its remainder. Further
+divide the remainder by 7(no of days in a week) and obtain its
+remainder. Store the result in days variable.
+Step 6 : Display years, weeks and days Step 7 :Stop the program.
+
+Pseducode:
+              •     BEGIN
+              •     READndays
+              •     Year=ndays/365
+              •     Weeks=(ndays%365)/7
+              •     Days=(ndays%365)%7
+              •     PRINTyear,weeks,days
+              •     END
+
+Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex2(ii)
+// Question: Exercise 2: (ii) Input the number of days taken to cultivate both rice and wheat in turns in an agricultural land from the user. Write a C program to display the days as years, months and days using simple operators.
+
+#include stdio.h>
+void main()
+{
+  int ndays, year, week, days;
+  printf("Enter the number of days\n");
+
+           scanf("%d", &ndays);
+           year=ndays/365;
+           week = (ndays % 365) / 7;
+           days=(ndays%365)%7;
+           printf("%dis equivalent to%dyears,%d weeks and %ddays\n",
+                 ndays, year, week, days);
+         }
+===========================================================
+ Exercise 2: (iii) You have a rectangular plot for building an apartment. Get the input from the
+ user for the plot and write a C program to calculate the area and perimeter of the plot.
+
+ Aim:
+ To write a C program to find the area and perimeter of rectangle.
+
+ Algorithm:
+        Step 1: Start.
+        Step2: Read radius as input.
+        Step3:calculate length*width as area
+        Step4:calculate 2*(length+width) as perimeter.
+        Step 5:print perimeter and area.
+        Step 6:Stop.
+
+ PseudoCode:
+ BEGIN
+ READ radius
+ CALCULATE length*width
+ CALCULATE 2*(length+width)
+ PRINT perimeter and area
+ END
+
+Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex2(iii)
+// Question: Exercise 2: (iii) You have a rectangular plot for building an apartment. Get the input from the user for the plot and write a C program to calculate the area and perimeter of the plot.
+
+#include<stdio.h>
+void main()
+{
+
+    float length, width, area, perimeter;
+    printf("Enter length of Rectangle\n");
+    scanf("%f", &length);
+    printf("Enter width of Rectangle\n");
+    scanf("%f", &width);
+    area = length * width;
+    printf("Area of Rectangle:%0.4f\n",area);
+    perimeter = 2*(length + width);
+    printf("Perimeter of Rectangle:%0.4f\n",perimeter);
+}
+
+//----------------------------------------------------------------------------
+
+// Ex2(iv)
+// Question: Exercise 2: (iv)Write an algorithm, flowchart, pseudocode followed by a simple C code to do find the Factorial using recursion.
+
+#include<stdio.h>
+long factorial(int n)
+{
+
+    if(n==0)
+
+    return 1;
+
+    else
+      return(n *factorial(n-1));
+
+}
+
+void main()
+
+       {
+           int number;
+           long fact;
+           printf("Enteranumber:");
+           scanf("%d", &number); fact =
+           factorial(number);
+           printf("Factorialof%dis%ld\n",number, fact);
+
+}
+
+//----------------------------------------------------------------------------
+
+// Ex2(v)
+// Question: Exercise 2:(v)You have a circular plot for building play ground. Get the input from the user for the plot and write a C program to calculate the area and perimeter of the plot.
+
+#include<stdio.h>
+#define PI 3.14f
+void main()
+  {
+
+       float radius, perimeter, area;
+       printf("Enter radius of the Circle:\n");
+       scanf("%f", & radius);
+       perimeter =2 * PI * radius;
+       printf("Perimeter of the circle:%0.4f\n",perimeter);
+       area = PI * radius * radius;
+       printf("Area of circle: %0.4f\n", area);
+
+}
+
+===================================================================
+
+Exercise2:(vi)Write an algorithm, flowchart, pseudocode followed by a simple C code to do
+find the Fibonacci series using iteration.
+
+Aim:
+To write a C program to find the Fibonacci series of a given number using iteration.
+
+Algorithm:
+        Step 1: Start.
+        Step 2: Initialize n1=0,n2=1
+        Step3:Read number as input.
+        Step4:print the values of n1and n2.
+        Step 5: for i=2 to number increment the value of i.
+        Step6: add the values of n1and n2 and is stored in n3.
+        Step 7: Assign n1=n2 and n2=n3.
+        Step 8: Stop.
+
+PseudoCode:
+BEGIN
+INITIALIZE n1=0,n2=1
+READ number \
+PRINT n1,n2
+FOR i=2 TO NUMBER INCREMENT i
+n3=n1+n2
+n1=n2
+n2=n3
+PRINT n3
+END
+
+Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex2(vi)
+// Question: Exercise2:(vi)Write an algorithm, flowchart, pseudocode followed by a simple C code to do find the Fibonacci series using iteration.
+
+#include<stdio.h>
+void main()
+{
+ int n1=0, n2=1, n3, i, number;
+ printf("Enter the number of elements:");
+ scanf("%d",&number);
+ printf("\n%d%d",n1,n2);
+ for(i=2;i<number;++i)
+    {
+
+          n3=n1+n2;
+          printf("%d",n3);
+          n1=n2;
+          n2=n3;
+
+      }
+
+  }
+
+//----------------------------------------------------------------------------

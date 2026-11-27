@@ -1,0 +1,75 @@
+// Filename: ex1.txt
+// Exercise 1 - Programs and questions
+
+
+// Ex1(a)
+// Question: Glen and Mark moved to a new house and need to choose between two rooms. Given the room temperatures, help them select rooms so Mark, who prefers a warm room, gets the warmer room.
+
+#include<stdio.h>
+int main()
+{
+int t1,t2;
+printf("First room temperature:");
+scanf("%d",&t1);
+printf("Second room temperature:");
+scanf("%d",&t2);
+if(t1>t2)
+{
+printf("Glen must stay in second room and Mark must stay in first room",t1);
+}
+else
+{
+printf("Glen must stay in first room and Mark must stay in second room",t2);
+}
+}
+
+//----------------------------------------------------------------------------
+
+// Ex1(b)
+// Question: Sujith is travelling to Goa by bus and books online. Determine whether his seat is a window seat. Assume the bus has a maximum of 11 rows.
+
+#include<stdio.h>
+int main()
+{
+intn,sno,d;
+printf("Enter number of seats per row\n");
+scanf("%d",&n);
+printf("Enter the seat number\n");
+scanf("%d",&sno);
+d=n*11;
+if(d>sno)
+{
+if((sno%n==0)||(sno%n==1))
+{
+printf("Window Seat\n");
+}
+else
+
+{
+printf("Aisle Seat\n");
+}
+}
+else
+printf("Invalid seat number");
+}
+
+//----------------------------------------------------------------------------
+
+// Ex1(c)
+// Question: Lilly, Rose and Jas are going to an amusement park and ride a roller coaster. The tallest person must sit in the last seat. Get their integer heights and find the tallest.
+
+#include<stdio.h>
+ void main()
+ {
+ Int lilly,rose,jas;
+ printf("Entertheheights of Lilly,RoseandJas:");
+scanf("%d%d %d", &lilly, &rose, &jas);
+   if (lilly>= rose&&lilly>= jas)
+       printf("%d is the tallest.", lilly);
+       else if (rose>= lilly&& rose >= jas)
+             printf("%d is the tallest ", rose);else
+             printf("%d is the tallest.",jas);
+
+}
+
+//----------------------------------------------------------------------------

@@ -1,0 +1,564 @@
+// Filename: ex4.txt
+// Exercise 4 - Programs and questions
+
+
+// Ex4a
+// Question: Exercise 4a You're playing UNO cards, suddenly a person is getting a rev card. Write a C program to reverse the round by storing the number of players in the array.
+
+#include <stdio.h>
+
+void reverseRound(int players[], int numPlayers) {
+  int temp;
+
+    for (int i = 0; i < numPlayers / 2; i++) {
+       temp = players[i];
+       players[i] = players[numPlayers - i - 1];
+       players[numPlayers - i - 1] = temp;
+    }
+}
+
+int main() {
+   int numPlayers;
+
+    printf("Enter the number of players: ");
+    scanf("%d", &numPlayers);
+
+    if (numPlayers <= 0) {
+       printf("Invalid number of players. Please enter a positive integer.\n");
+       return 1; // Exit with an error code
+    }
+
+    int players[numPlayers];
+
+    printf("Enter player IDs:\n");
+    for (int i = 0; i < numPlayers; i++) {
+       printf("Player %d: ", i + 1);
+       scanf("%d", &players[i]);
+    }
+
+    printf("Current order of players:\n");
+    for (int i = 0; i < numPlayers; i++) {
+       printf("Player %d: %d\n", i + 1, players[i]);
+    }
+
+    reverseRound(players, numPlayers);
+
+    printf("Reversed order of players:\n");
+    for (int i = 0; i < numPlayers; i++) {
+       printf("Player %d: %d\n", i + 1, players[i]);
+    }
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------
+
+// Ex4b
+// Question: Exercise 4b Write a C program for Vehicle Regulation System where odd number ending vehicles can
+
+#include <stdio.h>
+  int main() {
+    int oddVehicles[100], evenVehicles[100];
+    int oddCount = 0, evenCount = 0;
+    int vehicleNumber, day;
+
+    printf("Vehicle Regulation System\n");
+
+    while (1) {
+       printf("Enter the vehicle number (0 to quit): ");
+       scanf("%d", &vehicleNumber);
+
+       if (vehicleNumber == 0) {
+           break;
+       }
+       printf("Enter the day (1 for odd, 2 for even): ");
+       scanf("%d", &day);
+       if (vehicleNumber % 2 == 0 && day == 2) {
+           evenVehicles[evenCount] = vehicleNumber;
+           evenCount++;
+       } else if (vehicleNumber % 2 != 0 && day == 1) {
+           oddVehicles[oddCount] = vehicleNumber;
+           oddCount++;
+       } else {
+           printf("Invalid input. Vehicle cannot use the road on this day.\n");
+       }
+
+       }
+       printf("Odd Number Ending Vehicles:\n");
+       for (int i = 0; i < oddCount; i++) {
+           printf("%d\n", oddVehicles[i]);
+       }
+       printf("Even Number Ending Vehicles:\n");
+       for (int i = 0; i < evenCount; i++) {
+           printf("%d\n", evenVehicles[i]);
+       }
+       return 0;
+   }
+
+//----------------------------------------------------------------------------
+
+// Ex4c
+// Question: Write a C program to perform array applications: replace positive values with 0, reverse floating-point array values, find positions of the smallest and largest values, and replace 5 with 10.
+
+#include <stdio.h>
+
+#include <string.h>
+
+#include <ctype.h>
+
+// Function to concatenate actor and actress names
+
+void concatenateNames() {
+
+         char actor[50], actress[50];
+
+    printf("Enter your favorite actor's name: ");
+
+    scanf("%s", actor);
+
+         printf("Enter your favorite actress's name: ");
+
+    scanf("%s", actress);
+
+    strcat(actor, " ");
+
+    strcat(actor, actress);
+
+    printf("Concatenated name: %s\n", actor);
+
+}
+
+// Function to display name in different formats
+
+void formatName() {
+
+         char name[50];
+
+    printf("Enter your name: ");
+
+    scanf("%s", name);
+
+    printf("Uppercase: %s\n", strupr(name));
+
+    printf("Lowercase: %s\n", strlwr(name));
+
+         char fname[50], lname[50];
+
+         sscanf(name, "%s %s", fname, lname);
+
+    printf("First name: %s\n", fname);
+
+    printf("Last name: %s\n", lname);
+
+}
+
+// Function to count and delete the word "the" from a sentence
+
+void countAndDeleteThe() {
+
+         char sentence[1000];
+
+    printf("Enter a sentence: ");
+
+         getchar(); // Consume newline character
+
+    fgets(sentence, sizeof(sentence), stdin);
+
+         char *ptr = sentence;
+
+         int count = 0;
+
+         while ((ptr = strstr(ptr, "the")) != NULL) {
+
+         count++;
+
+      memmove(ptr, ptr + 3, strlen(ptr + 3) + 1);
+
+         }
+
+    printf("Frequency of 'the': %d\n", count);
+
+    printf("Sentence without 'the': %s\n", sentence);
+
+}
+
+// Function to check if a string is a palindrome
+
+int isPalindrome(char *str) {
+
+         int len = strlen(str);
+
+         for (int i = 0; i < len / 2; i++) {
+
+         if (str[i] != str[len - i - 1]) {
+
+         return 0; // Not a palindrome
+
+         }
+
+         }
+
+         return 1; // Palindrome
+
+}
+
+int main() {
+
+         int choice;
+
+         do {
+
+      printf("\nString Handling Menu:\n");
+
+      printf("1. Concatenate actor and actress names\n");
+
+      printf("2. Display name in different formats\n");
+
+      printf("3. Count and delete 'the' from a sentence\n");
+
+printf("4. Check if a string is a palindrome\n");
+
+printf("5. Exit\n");
+
+printf("Enter your choice: ");
+
+scanf("%d", &choice);
+
+switch (choice) {
+
+  case 1:
+
+     concatenateNames();
+
+     break;
+
+  case 2:
+
+     formatName();
+
+     break;
+
+  case 3:
+
+     countAndDeleteThe();
+
+     break;
+
+  case 4: {
+
+     char str[50];
+
+     printf("Enter a string to check for palindrome: ");
+
+     scanf("%s", str);
+
+     if (isPalindrome(str)) {
+
+         printf("%s is a palindrome.\n", str);
+
+     } else {
+
+         printf("%s is not a palindrome.\n", str);
+
+     }
+
+             break;
+
+         }
+
+         case 5:
+
+             printf("Exiting the program. Goodbye!\n");
+
+             break;
+
+         default:
+
+             printf("Invalid choice. Please try again.\n");
+
+         }
+
+         } while (choice != 5);
+
+         return 0;
+
+}
+
+Output
+
+Enter your choice: 1
+
+Enter your favorite actor's name: Robert
+
+Enter your favorite actress's name: Julia
+
+Concatenated name: Robert Julia
+
+Enter your choice: 2
+
+Enter your name: John Smith
+
+Uppercase: JOHN SMITH
+
+Lowercase: john smith
+
+First name: John
+
+Last name: Smith
+
+Enter your choice: 3
+
+Enter a sentence: The quick brown fox jumps over the lazy dog.
+
+Frequency of 'the': 2
+
+Modified sentence: quick brown fox jumps over lazy dog.
+
+Enter your choice: 4
+
+Enter a string to check for palindrome: radar
+
+radar is a palindrome.
+
+Enter your choice: 5
+
+Exiting the program. Goodbye!
+
+Exercise                                                                                         4e
+Write a C program for counting the total number of duplicate elements in an array,
+print all the unique elements in the same array as two different functions.
+
+Aim:
+
+         To write a C program for counting the total number of duplicate elements in an array, print
+all the unique elements in the same array as two different functions.
+
+Algorithm:
+       Step 1: Input the size of an array and store into the size variable.
+       Step 2: Use a for loop to read the elements of an array and store them.
+       Step 3: To get the duplicate elements from an array, use two for loops. Set the first loop
+       start from 0 to size.
+       Step 4: Set loop to select each element of the array and compare with the corresponding
+       element to get the duplicate elements.
+       Step 5: Set for (j = i + 1; j < size; j++) and the code to find the subsequent same element
+       is: if (arr[i] == arr[j]).
+       Step 6: If any duplicate element is encountered, delete the duplicate element from an array
+       and the size of array is decremented by 1 such that, size = size - 1.
+       Step 7: Print the unique elements of an array.
+       Step 8: End.
+
+       Flowchart:
+
+//----------------------------------------------------------------------------
+
+// Ex4d
+// Question: Write a C program for string-handling applications: concatenate actor and actress names, display a name in uppercase/lowercase and first/last name, count and remove “the” from a sentence, and check whether a string is a palindrome.
+
+#include <stdio.h>
+
+int main()
+
+{
+
+    int inputArray[20], uniqueArr[20];
+
+    int i,j,k,elementCount,count=0;
+
+          printf("Enter Number of Elements in Array:");
+
+    scanf("%d",&elementCount);
+
+    printf("\nEnter %d numbers:", elementCount);
+
+    for(i=0;i<elementCount;i++)
+
+      scanf("%d",&inputArray[i]);
+
+    for(i=0;i<elementCount;i++)
+
+          {
+
+      for(j=i+1;j<elementCount;j++)
+
+      {
+
+          if(inputArray[i]==inputArray[j])
+
+          {
+
+              count++;
+
+              for(k=j;k<elementCount-1;k++)
+
+                 inputArray[k]=inputArray[k+1];
+
+              elementCount--;
+
+              j--;
+
+          }
+
+        }
+
+    }
+
+    printf("\n Number of duplicate elements in the array is : %d", count);
+
+    printf(" \n Array elements after deletion of the duplicate elements: ");
+
+    for(i= 0;i<elementCount;i++)
+
+    {
+
+        printf("%d\t",inputArray[i]);
+
+    }
+
+    return 0;
+
+}
+
+//----------------------------------------------------------------------------
+
+// Ex4e
+// Question: Exercise 4f Write a C program to sort the elements in an array in both ascending and descending order using two different functions.
+
+#include <stdio.h>           //including stdio.h for printf and other functions
+#include<conio.h>
+int main()                //default function for call
+{
+        int a[100],n,i,j;
+        printf("Array size: ");
+     scanf("%d",&n);
+     printf("Elements: ");
+
+      for(i=0;i<n;i++)
+  {
+       scanf("%d",&a[i]);
+  }
+         for (int i = 0; i < n; i++)                //Loop for ascending ordering
+         {
+                  for (int j = 0; j < n; j++)           //Loop for comparing other values
+                  {
+                           if (a[j] > a[i])           //Comparing other array elements
+                           {
+                                    int tmp = a[i];         //Using temporary variable for storing last value
+                                    a[i] = a[j];         //replacing value
+                                    a[j] = tmp;            //storing last value
+                           }
+                  }
+         }
+         printf("\n\nAscending : ");                    //Printing message
+         for (int i = 0; i < n; i++)                //Loop for printing array data after sorting
+         {
+                  printf(" %d ", a[i]);
+         }
+         for (int i = 0; i < n; i++)                //Loop for descending ordering
+         {
+                  for (int j = 0; j < n; j++)           //Loop for comparing other values
+                  {
+                           if (a[j] < a[i])           //Comparing other array elements
+                           {
+                                    int tmp = a[i];         //Using temporary variable for storing last value
+                                    a[i] = a[j];         //replacing value
+                                    a[j] = tmp;            //storing last value
+                           }
+                  }
+         }
+         printf("\n\nDescending : ");                    //Printing message
+         for (int i = 0; i < n; i++)                //Loop for printing array data after sorting
+         {
+
+               printf(" %d ", a[i]);              //Printing data
+       }
+
+        return 0;         //returning 0 status to system
+getch();
+}
+
+//----------------------------------------------------------------------------
+
+// Ex4f
+// Question: Exercise 4g Write a C program to find the largest and smallest number in an array using recursion and to convert the output into a binary number.
+
+#include<stdio.h>
+
+int main()
+
+{
+
+int a[50],i,n,min,max;
+
+printf(“\nEnter the number of elements : “);
+
+scanf(“%d”,&n);
+
+printf(“\nInput the array elements : “);
+
+for(i=0;i<n;++i)
+
+scanf(“%d”,&a[i]);
+
+max=min=a[0];
+
+for(i=1;i<n;++i)
+
+{
+
+if(a[i]>max)
+
+max=a[i];
+
+if(a[i]<min)
+
+min=a[i];
+
+}
+
+printf(“\nThe smallest element is %d\n”,min);
+
+printf(“\nThe largest element is %d\n”,max);
+
+return 0;
+
+}
+
+//----------------------------------------------------------------------------
+
+// Ex4g
+// Question: Exercise 4h Write a C program to swap two numbers using two functions, one using pointers and the other one without using pointers.
+
+#include <stdio.h>
+
+// Function to swap two numbers without using pointers
+void swapWithoutPointers(int *a, int *b) {
+   int temp = *a;
+   *a = *b;
+   *b = temp;
+}
+
+// Function to swap two numbers using pointers
+void swapWithPointers(int *a, int *b) {
+   int temp = *a;
+   *a = *b;
+   *b = temp;
+}
+
+int main() {
+   int num1, num2;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    printf("Before swapping without pointers: num1 = %d, num2 = %d\n", num1, num2);
+    swapWithoutPointers(&num1, &num2);
+    printf("After swapping without pointers: num1 = %d, num2 = %d\n", num1, num2);
+
+    printf("Before swapping with pointers: num1 = %d, num2 = %d\n", num1, num2);
+    swapWithPointers(&num1, &num2);
+    printf("After swapping with pointers: num1 = %d, num2 = %d\n", num1, num2);
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------

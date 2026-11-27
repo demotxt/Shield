@@ -1,0 +1,335 @@
+// Filename: ex5.txt
+// Exercise 5 - Programs and questions
+
+
+// Ex5a
+// Question: Get student roll number, name, date of birth, state, 10th and 12th percentages using a structure; calculate age and eligibility. Eligibility: more than 60% in both, age at least 17, state TN.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct student {
+ int roll_no;
+ char name[50];
+ char dob[10];
+ char state[10];
+ float tenth_percentage;
+ float twelfth_percentage;
+};
+
+int main() {
+ struct student s;
+
+ // Get the student details from the user
+ printf("Enter the student's roll number: ");
+ scanf("%d", &s.roll_no);
+ printf("Enter the student's name: ");
+ scanf("%s", s.name);
+ printf("Enter the student's state: ");
+ scanf("%s", s.state);
+ printf("Enter the student's 10th percentage: ");
+ scanf("%f", &s.tenth_percentage);
+ printf("Enter the student's 12th percentage: ");
+ scanf("%f", &s.twelfth_percentage);
+
+ // Calculate the student's age
+   // Get the user's date of birth
+ int day, month, year;
+ printf("Enter the student's date of birth (dd/mm/yyyy): ");
+ scanf("%d/%d/%d", &day, &month, &year);
+
+ // Calculate the current year
+ int current_year = 2023;
+
+ // Calculate the age
+ int age = current_year - year;
+
+ // Check if the month and day of the user's birthdate is greater than the current month
+and day
+ if (month > 9 || (month == 9 && day > day)) {
+   age--;
+ }
+ // Check the student's eligibility
+ int is_eligible = (s.tenth_percentage > 60 && s.twelfth_percentage > 60 && age >= 17 &&
+strcmp(s.state, "TN") == 0);
+
+    // Display the student's details and eligibility status
+    printf("Student details:\n");
+    printf("Roll number: %d\n", s.roll_no);
+    printf("Name: %s\n", s.name);
+    printf("Date of birth: %s\n", s.dob);
+    printf("State: %s\n", s.state);
+    printf("10th percentage: %.2f\n", s.tenth_percentage);
+    printf("12th percentage: %.2f\n", s.twelfth_percentage);
+    printf("Age: %d\n", age);
+    printf("Eligibility status: %s\n", is_eligible ? "Eligible" : "Not eligible");
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------
+
+// Ex5b
+// Question: Create an employee union with employee ID, name and salary. Accept n employees and sort/display by employee name, ID and salary using three separate functions.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+// Structure to represent an employee
+struct Employee {
+   int id;
+   char name[50];
+   float salary;
+};
+// Function to input employee details
+void inputEmployees(struct Employee *employees, int n) {
+   for (int i = 0; i < n; i++) {
+      printf("Enter details for employee %d:\n", i + 1);
+      employees[i].id = i + 1;
+       printf("Name: ");
+      scanf("%s", employees[i].name);
+
+       printf("Salary: ");
+      scanf("%f", &employees[i].salary);
+  }
+}
+// Function to sort employees by name
+void sortByName(struct Employee *employees, int n) {
+   for (int i = 0; i < n - 1; i++) {
+      for (int j = 0; j < n - i - 1; j++) {
+         if (strcmp(employees[j].name, employees[j + 1].name) > 0) {
+            // Swap the two employees
+            struct Employee temp = employees[j];
+            employees[j] = employees[j + 1];
+            employees[j + 1] = temp;
+         }
+      }
+   }
+}
+// Function to sort employees by ID
+void sortById(struct Employee *employees, int n) {
+   for (int i = 0; i < n - 1; i++) {
+      for (int j = 0; j < n - i - 1; j++) {
+         if (employees[j].id > employees[j + 1].id) {
+            // Swap the two employees
+            struct Employee temp = employees[j];
+            employees[j] = employees[j + 1];
+            employees[j + 1] = temp;
+         }
+      }
+   }
+}
+// Function to sort employees by salary
+void sortBySalary(struct Employee *employees, int n) {
+   for (int i = 0; i < n - 1; i++) {
+      for (int j = 0; j < n - i - 1; j++) {
+         if (employees[j].salary > employees[j + 1].salary) {
+            // Swap the two employees
+            struct Employee temp = employees[j];
+            employees[j] = employees[j + 1];
+            employees[j + 1] = temp;
+         }
+      }
+   }
+}
+// Function to display employee details
+void displayEmployees(struct Employee *employees, int n) {
+   printf("\nEmployee Details:\n");
+   printf("ID\tName\tSalary\n");
+   for (int i = 0; i < n; i++) {
+      printf("%d\t%s\t%.2f\n", employees[i].id, employees[i].name, employees[i].salary);
+   }
+
+}
+int main() {
+    int n;
+    printf("Enter the number of employees: ");
+    scanf("%d", &n);
+struct Employee *employees = (struct Employee *)malloc(n * sizeof(struct Employee));
+ if (employees == NULL) {
+       printf("Memory allocation failed!\n");
+       return 1;
+    }
+ inputEmployees(employees, n);
+  // Sort employees by name
+    sortByName(employees, n);
+    printf("\nSorted by Name:\n");
+    displayEmployees(employees, n);
+   // Sort employees by ID
+    sortById(employees, n);
+    printf("\nSorted by ID:\n");
+    displayEmployees(employees, n);
+
+   // Sort employees by salary
+   sortBySalary(employees, n);
+   printf("\nSorted by Salary:\n");
+   displayEmployees(employees, n);
+free(employees);
+return 0;
+}
+
+//----------------------------------------------------------------------------
+
+// Ex5c
+// Question: Create a menu-driven library management program with ten entries, including add book, add author, add category, book cost, and display books by author, category or cost.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#define MAX_BOOKS 10
+#define MAX_AUTHORS 10
+#define MAX_CATEGORIES 10
+
+struct Book {
+   char title[100];
+   char author[100];
+   char category[100];
+   float cost;
+};
+
+struct Book books[MAX_BOOKS];
+char authors[MAX_AUTHORS][100];
+char categories[MAX_CATEGORIES][100];
+int numBooks = 0;
+int numAuthors = 0;
+int numCategories = 0;
+
+void addBook() {
+  if (numBooks < MAX_BOOKS) {
+     struct Book newBook;
+     printf("Enter book title: ");
+     scanf(" %[^\n]", newBook.title);
+     printf("Enter author name: ");
+     scanf(" %[^\n]", newBook.author);
+     printf("Enter category: ");
+     scanf(" %[^\n]", newBook.category);
+     printf("Enter cost: ");
+     scanf("%f", &newBook.cost);
+     books[numBooks] = newBook;
+     numBooks++;
+     printf("Book added successfully!\n");
+  } else {
+     printf("Library is full. Cannot add more books.\n");
+  }
+}
+
+void addAuthor() {
+  if (numAuthors < MAX_AUTHORS) {
+     printf("Enter author's name: ");
+     scanf(" %[^\n]", authors[numAuthors]);
+     numAuthors++;
+
+       printf("Author added successfully!\n");
+    } else {
+       printf("Maximum authors reached. Cannot add more authors.\n");
+    }
+}
+
+void addCategory() {
+  if (numCategories < MAX_CATEGORIES) {
+     printf("Enter category name: ");
+     scanf(" %[^\n]", categories[numCategories]);
+     numCategories++;
+     printf("Category added successfully!\n");
+  } else {
+     printf("Maximum categories reached. Cannot add more categories.\n");
+  }
+}
+
+void displayBooksByAuthor() {
+  char searchAuthor[100];
+  printf("Enter author's name to search for books: ");
+  scanf(" %[^\n]", searchAuthor);
+
+    printf("Books by author '%s':\n", searchAuthor);
+    for (int i = 0; i < numBooks; i++) {
+       if (strcmp(books[i].author, searchAuthor) == 0) {
+          printf("Title: %s\n", books[i].title);
+          printf("Category: %s\n", books[i].category);
+          printf("Cost: %.2f\n", books[i].cost);
+          printf("\n");
+       }
+    }
+}
+
+void displayBooksByCategory() {
+  char searchCategory[100];
+  printf("Enter category name to search for books: ");
+  scanf(" %[^\n]", searchCategory);
+
+    printf("Books in category '%s':\n", searchCategory);
+    for (int i = 0; i < numBooks; i++) {
+       if (strcmp(books[i].category, searchCategory) == 0) {
+          printf("Title: %s\n", books[i].title);
+          printf("Author: %s\n", books[i].author);
+          printf("Cost: %.2f\n", books[i].cost);
+          printf("\n");
+       }
+    }
+}
+
+void displayBooksUnderCost() {
+
+    float maxCost;
+    printf("Enter maximum cost: ");
+    scanf("%f", &maxCost);
+
+    printf("Books under %.2f:\n", maxCost);
+    for (int i = 0; i < numBooks; i++) {
+       if (books[i].cost <= maxCost) {
+          printf("Title: %s\n", books[i].title);
+          printf("Author: %s\n", books[i].author);
+          printf("Category: %s\n", books[i].category);
+          printf("\n");
+       }
+    }
+}
+
+int main() {
+   int choice;
+   do {
+      printf("\nLibrary Management System Menu:\n");
+      printf("1. Add Book\n");
+      printf("2. Add Author\n");
+      printf("3. Add Category\n");
+      printf("4. Display Books by Author\n");
+      printf("5. Display Books by Category\n");
+      printf("6. Display Books under Cost\n");
+      printf("7. Exit\n");
+      printf("Enter your choice: ");
+      scanf("%d", &choice);
+
+      switch (choice) {
+        case 1:
+           addBook();
+           break;
+        case 2:
+           addAuthor();
+           break;
+        case 3:
+           addCategory();
+           break;
+        case 4:
+           displayBooksByAuthor();
+           break;
+        case 5:
+           displayBooksByCategory();
+           break;
+        case 6:
+           displayBooksUnderCost();
+           break;
+        case 7:
+           printf("Exiting the program. Goodbye!\n");
+
+           break;
+         default:
+           printf("Invalid choice. Please try again.\n");
+      }
+    } while (choice != 7);
+
+    return 0;
+}
+
+//----------------------------------------------------------------------------
